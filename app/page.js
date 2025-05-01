@@ -22,12 +22,12 @@ export default function Home() {
           <h1 className="text-5xl font-bold text-red-600 mb-4">Blood Link</h1>
           <p className="text-xl mb-6">Connecting blood donors with those in need</p>
           <div className="flex gap-4 justify-center">
-            <Link href="/register">
+            <Link href="/Register">
               <button className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
                 Register as Donor
               </button>
             </Link>
-            <Link href="/emergency">
+            <Link href="/Emergency">
               <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                 Request Blood
               </button>
@@ -51,7 +51,7 @@ export default function Home() {
             ) : (
               <p>No emergency cases at the moment.</p>
             )}
-            <Link href="/emergency">
+            <Link href="/Emergency">
               <button className="mt-4 text-blue-600 hover:underline">View all cases →</button>
             </Link>
           </div>
@@ -83,7 +83,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <Link href="/donors">
+            <Link href="/Donors">
               <button className="mt-4 text-blue-600 hover:underline">View all donors →</button>
             </Link>
           </div>
