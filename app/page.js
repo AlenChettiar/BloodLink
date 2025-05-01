@@ -1,103 +1,121 @@
-import Image from "next/image";
+"use client";
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import Link from 'next/link';
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [emergencyCases, setEmergencyCases] = useState([]);
+  const [donors, setDonors] = useState([]);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    // Load data from localStorage
+    const loadedCases = JSON.parse(localStorage.getItem('emergencyCases') || '[]');
+    const loadedDonors = JSON.parse(localStorage.getItem('donors') || '[]');
+    setEmergencyCases(loadedCases);
+    setDonors(loadedDonors);
+  }, []);
+
+  return (
+    <Layout>
+      <div className="flex flex-col items-center justify-center min-h-screen py-2">
+        <div className="hero bg-red-100 w-full p-12 rounded-lg text-center mb-8">
+          <h1 className="text-5xl font-bold text-red-600 mb-4">Blood Link</h1>
+          <p className="text-xl mb-6">Connecting blood donors with those in need</p>
+          <div className="flex gap-4 justify-center">
+            <Link href="/register">
+              <button className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                Register as Donor
+              </button>
+            </Link>
+            <Link href="/emergency">
+              <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Request Blood
+              </button>
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <div className="grid md:grid-cols-2 gap-8 w-full max-w-6xl">
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <h2 className="text-2xl font-bold mb-4 text-red-600">Latest Emergency Cases</h2>
+            {emergencyCases.length > 0 ? (
+              <ul>
+                {emergencyCases.slice(0, 3).map((emergency, index) => (
+                  <li key={index} className="mb-4 p-4 border-l-4 border-red-500 bg-red-50">
+                    <p className="font-bold">{emergency.patientName} needs {emergency.bloodType}</p>
+                    <p>{emergency.hospital}</p>
+                    <p className="text-sm text-gray-600">Posted: {emergency.date}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No emergency cases at the moment.</p>
+            )}
+            <Link href="/emergency">
+              <button className="mt-4 text-blue-600 hover:underline">View all cases →</button>
+            </Link>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <h2 className="text-2xl font-bold mb-4 text-red-600">Blood Donation Stats</h2>
+            <div className="mb-4">
+              <h3 className="font-bold">Total Registered Donors:</h3>
+              <p className="text-3xl font-bold text-red-600">{donors.length}</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <h3 className="font-bold">Most Common Blood Type:</h3>
+                <p className="text-xl">
+                  {donors.length > 0 
+                    ? Object.entries(
+                        donors.reduce((acc, donor) => {
+                          acc[donor.bloodType] = (acc[donor.bloodType] || 0) + 1;
+                          return acc;
+                        }, {})
+                      ).sort((a, b) => b[1] - a[1])[0]?.[0] || 'None'
+                    : 'No data'}
+                </p>
+              </div>
+              <div>
+                <h3 className="font-bold">Recent Donations:</h3>
+                <p className="text-xl">
+                  {donors.filter(donor => donor.lastDonation).length}
+                </p>
+              </div>
+            </div>
+            <Link href="/donors">
+              <button className="mt-4 text-blue-600 hover:underline">View all donors →</button>
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-12 text-center max-w-2xl">
+          <h2 className="text-2xl font-bold mb-4">How It Works</h2>
+          <div className="grid grid-cols-3 gap-4">
+            <div className="p-4">
+              <div className="bg-red-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-red-600">1</span>
+              </div>
+              <h3 className="font-bold mb-2">Register</h3>
+              <p className="text-sm">Sign up as a blood donor with your details and blood type</p>
+            </div>
+            <div className="p-4">
+              <div className="bg-red-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-red-600">2</span>
+              </div>
+              <h3 className="font-bold mb-2">Connect</h3>
+              <p className="text-sm">Get notified when your blood type is needed</p>
+            </div>
+            <div className="p-4">
+              <div className="bg-red-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-red-600">3</span>
+              </div>
+              <h3 className="font-bold mb-2">Donate</h3>
+              <p className="text-sm">Save lives by donating blood when and where it's needed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Layout>
   );
 }
